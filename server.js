@@ -1,6 +1,8 @@
 import express from "express";
 import { getDb, initMongoDb } from "./utils/mongodb.js";
 import { getConn, initDb } from "./utils/mysql.js";
+import products from "./routes/products.js";
+
 
 const app = express();
 const PORT = 8001;
@@ -23,6 +25,9 @@ app.get("/", (req, res) => {
     message: "Welcome to the server that manages products and orders",
   });
 });
+
+app.use("/api/products", products);
+
 
 app.listen(PORT, async () => {
   await initDb();
