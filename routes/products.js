@@ -1,9 +1,9 @@
 import express from "express";
-import {   } from "../controllers/products.js";
+import { CreateProdect, getAllProdect, getAllProdectById } from "../controllers/products.js";
 
 const router = express.Router();
 
-router.route("/")
-
+router.route("/").get(getAllProdect).post(CreateProdect)
+router.route("/:id").get(getAllProdectById)
 export default router;
 

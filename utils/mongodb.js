@@ -15,8 +15,8 @@ export async function initMongoDb() {
     
     const todosCollection = mongoConn.collection(COLLECTION_NAME);
     
-    // Create the unique index on title
-    await todosCollection.createIndex({ name: 1 }, { unique: true });
+    await todosCollection.createIndex({ name: 1 }, { unique: true },{required:true});
+
     
     console.log("Database of mongodb initialized and unique index created on 'name' field");
   } catch (error) {
