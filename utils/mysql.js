@@ -26,7 +26,8 @@ export async function initDb() {
   await initConnection.query(CREATE_DB_QUERY);
   await initConnection.query(USE_DB_QUERY);
   await initConnection.query(CREATE_TABLE_QUERY);
-
+  console.log("Database of mysql initialized ");
+  
   await initConnection.end();
 }
 let conn = null;
