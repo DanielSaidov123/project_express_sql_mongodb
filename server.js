@@ -2,6 +2,8 @@ import express from "express";
 import { getDb, initMongoDb } from "./utils/mongodb.js";
 import { getConn, initDb } from "./utils/mysql.js";
 import products from "./routes/products.js";
+import orders from "./routes/orders.js";
+
 
 
 const app = express();
@@ -27,6 +29,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/products", products);
+app.use("/api/orders", orders);
 
 
 app.listen(PORT, async () => {
