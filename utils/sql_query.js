@@ -14,7 +14,15 @@ const getAll = async (req) => {
   );
   return orders;
 };
+
+const getById = async (req , id) => {
+  const [order] = await req.mysqlDBConn.query('SELECT * FROM orders WHERE id = ?', [id]);
+  return order[0];
+};
+
+
 export default {
   create,
   getAll,
+  getById
 };

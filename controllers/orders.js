@@ -62,3 +62,31 @@ export const getAllOrders = async (req, res) => {
     });
   }
 };
+
+
+export const getOrdersById =  async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const order = await query.getById(req,id)
+
+    if (order.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: `Task with ID ${id} not found`,
+      });
+    }
+
+    res.json({
+      success: true,
+      data: order,
+    });
+  } catch (err) {
+    console.error("Error getting task:", err);
+    res.status(500).json({
+      success: false,
+      message: "Error getting task",
+      error: err.message,
+    });
+  }
+};
