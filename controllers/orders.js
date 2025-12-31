@@ -20,15 +20,15 @@ export const CreateOrders = async (req, res) => {
       res.status(400).json({
         err: "id is not good try again",
       });
-      return
+      return;
     }
     if (prodect.stock < quantity) {
       res.status(400).json({
         err: "id is not good  stock < quantity ",
       });
-      return
+      return;
     }
-    
+
     const d = new Date();
     const order = await query.create(req, {
       productId,
@@ -37,10 +37,28 @@ export const CreateOrders = async (req, res) => {
       totalPrice: prodect.price * quantity,
       orderDate: d,
     });
-    await prodectColection.updateOne({name:prodect.name},{$set:{stock:prodect.stock-quantity,updatedAt:d}});
+    await prodectColection.updateOne(
+      { name: prodect.name },
+      { $set: { stock: prodect.stock - quantity, updatedAt: d } }
+    );
     res.status(201).json({ msg: "created" });
-
   } catch (err) {
     res.status(500).json({ msg: "error: " + err.message, data: null });
+  }
+};
+
+export const getAllOrders = async (req, res) => {
+  try {
+    
+    const orders = await query.getAll(req);
+    res.json({
+      success: true,
+      count: orders.length,
+      data: orders,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error: err.message,
+    });
   }
 };
