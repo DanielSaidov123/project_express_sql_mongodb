@@ -42,6 +42,8 @@ export const CreateProdect = async (req, res) => {
   }
 };
 
+
+
 export const getAllProdect = async (req, res) => {
   try {
     const prodectColection = req.mongodbCone.collection("products");
@@ -53,6 +55,8 @@ export const getAllProdect = async (req, res) => {
     res.status(500).json({ msg: "error: " + err.message, data: null });
   }
 };
+
+
 
 export const getAllProdectById = async (req, res) => {
   try {
